@@ -266,3 +266,8 @@ def parse_flowchart(input_text: str) -> List[Tuple[str, str]]:
     """
     parser = Parser()
     return parser.parse(input_text)
+
+
+def count_connections(input_text: str) -> int:
+    """Return how many arrows the text defines."""
+    return len(parse_flowchart(input_text))
