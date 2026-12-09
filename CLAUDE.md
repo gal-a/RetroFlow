@@ -39,6 +39,7 @@ This project uses **GitHub Actions + PyPI Trusted Publishing** for automated rel
 1. **CI/CD Workflows** (in `.github/workflows/`):
    - `test.yml`: Runs linting and tests on every push/PR to main
    - `publish.yml`: Builds and publishes to PyPI when a version tag is pushed
+   - `qikly_score.yml`: On each PR that changes `src/`, comments with planted faults the unit tests miss (advice only; integration tests not run)
 
 2. **Coverage Requirements**:
    - 90% test coverage is enforced before publishing
@@ -96,6 +97,7 @@ The `publish.yml` workflow will automatically:
 retroflow/
 ├── .github/workflows/
 │   ├── publish.yml          # PyPI release workflow (triggers on version tags)
+│   ├── qikly_score.yml      # PR advice: faults the unit tests do not notice
 │   └── test.yml             # CI workflow (lint + test matrix)
 ├── src/retroflow/
 │   ├── __init__.py          # Public API exports
